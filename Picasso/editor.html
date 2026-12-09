@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Code Editor</title>
+<link rel=stylesheet href="/addons/CodeMirror/lib/codemirror.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/3024-day.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/3024-night.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/abbott.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/abcdef.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/ambiance.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/ayu-dark.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/ayu-mirage.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/base16-dark.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/bespin.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/base16-light.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/blackboard.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/cobalt.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/colorforth.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/dracula.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/duotone-dark.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/duotone-light.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/eclipse.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/elegant.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/erlang-dark.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/gruvbox-dark.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/hopscotch.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/icecoder.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/isotope.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/juejin.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/lesser-dark.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/liquibyte.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/lucario.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/material.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/material-darker.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/material-palenight.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/material-ocean.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/mbo.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/mdn-like.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/midnight.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/monokai.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/moxer.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/neat.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/neo.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/night.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/nord.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/oceanic-next.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/panda-syntax.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/paraiso-dark.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/paraiso-light.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/pastel-on-dark.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/railscasts.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/rubyblue.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/seti.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/shadowfox.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/solarized.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/the-matrix.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/tomorrow-night-bright.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/tomorrow-night-eighties.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/ttcn.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/twilight.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/vibrant-ink.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/xq-dark.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/xq-light.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/yeti.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/idea.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/darcula.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/yonce.css">
+<link rel="stylesheet" href="/addons/CodeMirror/theme/zenburn.css">
+<link rel=stylesheet href="/editor.css">
+<link rel=stylesheet href="/addons/CodeMirror/doc/docs.css">
+<script src="/addons/CodeMirror/lib/codemirror.js"></script>
+<script src="/addons/CodeMirror/mode/xml/xml.js"></script>
+<script src="/addons/CodeMirror/mode/javascript/javascript.js"></script>
+<script src="/addons/CodeMirror/mode/css/css.js"></script>
+<script src="/addons/CodeMirror/mode/htmlmixed/htmlmixed.js"></script>
+<script src="/addons/CodeMirror/addon/edit/matchbrackets.js"></script>
+<script src="/addons/CodeMirror/addon/fold/xml-fold.js"></script>
+<script src="/addons/CodeMirror/addon/edit/matchtags.js"></script>
+  </head>
+  <body>
+    <textarea id="html"></textarea>
+    <textarea id="css"></textarea>
+    <script>
+    document.addEventListener("readystatechange",()=>{
+  if(document.readyState == "interactive") {
+    window.HTMLEditor = CodeMirror.fromTextArea(document.getElementById("html"), {
+      lineNumbers: true,
+      mode: "text/html",
+      matchBrackets: true,
+      matchTags: {bothTags: true},
+      theme: "ambiance"
+    });
+    window.CSSEditor = CodeMirror.fromTextArea(document.getElementById("css"), {
+      lineNumbers: true,
+      mode: "text/css",
+      matchBrackets: true,
+      theme: "ambiance"
+    });
+      function extractAndCleanHTML(rawText) {
+    if (!rawText || typeof rawText !== "string") {
+      return { css: "", cleanedHTML: rawText || "" };
+    }
+
+    const hasStyleTag = /<\s*style\b/i.test(rawText);
+    if (!hasStyleTag) {
+      return { css: "", cleanedHTML: rawText };
+    }
+
+    const doc = new DOMParser().parseFromString(rawText, "text/html");
+    const cssBlocks = [];
+
+    doc.querySelectorAll("style").forEach((styleEl) => {
+      const cssContent = (styleEl.textContent || "").trim();
+      if (cssContent) {
+        cssBlocks.push(cssContent);
+      }
+      styleEl.remove();
+    });
+
+    const cleanedHTML = doc.body ? doc.body.innerHTML.trim() : rawText;
+
+    return {
+      css: cssBlocks.join("\n\n").trim(),
+      cleanedHTML
+    };
+  }
+
+  function appendToCSSEditor(extractedCSS) {
+    if (!extractedCSS || !window.CSSEditor) return;
+
+    const currentCSS = window.CSSEditor.getValue().trim();
+    if (currentCSS.includes(extractedCSS)) return;
+
+    const nextCSS = currentCSS
+      ? `${currentCSS}\n\n${extractedCSS}`
+      : extractedCSS;
+
+    window.CSSEditor.setValue(nextCSS);
+  }
+
+  window.HTMLEditor.on("paste", (cm, event) => {
+    const clipboardData = event?.clipboardData || window.clipboardData;
+    const pastedText =
+      clipboardData?.getData("text/plain") ||
+      clipboardData?.getData("text/html") ||
+      "";
+
+    if (!pastedText) return;
+
+    const { css, cleanedHTML } = extractAndCleanHTML(pastedText);
+    if (!css) return;
+
+    if (event && typeof event.preventDefault === "function") {
+      event.preventDefault();
+    }
+
+    cm.replaceSelection(cleanedHTML, "around");
+    appendToCSSEditor(css);
+  });
+  window.HTMLEditor.on("change",()=>{
+      if(window.frameElement) {
+        window.parent.Entrypoint.importHTML(window.HTMLEditor.getValue());
+      }
+    });
+  window.CSSEditor.on("change",()=>{
+      if(window.frameElement) {
+        window.parent.Entrypoint.importCSS(window.CSSEditor.getValue());
+      }
+    });
+    }
+    });
+  </script>
+  </body>
+</html>
