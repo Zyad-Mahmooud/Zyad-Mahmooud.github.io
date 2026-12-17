@@ -1314,7 +1314,7 @@ function uploadPlugin() {
   FileUploader.click();
   FileUploader.addEventListener("change",()=>{
     for (const file of FileUploader.files) {
-    if(file.type == "application/zip") {
+    if(String(file.name).endsWith(".zip")) {
       o(file);
     } else {
       alert("invalid zip");
