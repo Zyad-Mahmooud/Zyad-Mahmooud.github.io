@@ -1217,7 +1217,7 @@ customElements.define("plugin-info",class PicassoPluginCard extends HTMLElement 
       <button class="close-items" onclick="toggleSandbox(this);">&times;</button>
     </nav>
   </div>
-  <iframe id="sandbox" src="/plugins/plg~uus907201"></iframe>
+  <iframe id="sandbox" src="about:blank"></iframe>
 </div>`;
       document.querySelector("#players").appendChild(player);
       const iframe = player.querySelector("#sandbox");
