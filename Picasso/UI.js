@@ -1277,11 +1277,15 @@ async function o(file) {
   }
 
   // إرسال الملف والبادئة الخاصة بالـ Endpoint الجديدة
-  // مثلاً ستصبح الروابط تبدأ من: /app/
+  // Keep plugin documents inside this app's service-worker scope.
+  const endpointPrefix = new URL(
+    `./plg~${String(Math.floor(Math.random() * 6271882272272)).substring(1, 23)}/`,
+    document.baseURI
+  ).pathname;
   navigator.serviceWorker.controller.postMessage({
     type: 'LOAD_ZIP',
     zipFile: file,
-    endpointPrefix: `/plg~${String(Math.floor(Math.random()*6271882272272)).substring(1,23)}/`
+    endpointPrefix
   });
 }
 
@@ -1381,7 +1385,10 @@ function unstallPlugin(el) {
     }
     const url = new URL(rawEndpoint, window.location.origin);
     const parts = url.pathname.split("/").filter(Boolean);
-    endpointPrefix = parts.length ? `/${parts[0]}/` : rawEndpoint;
+    const pluginIndex = parts.findIndex((part) => part.startsWith("plg~"));
+    endpointPrefix = pluginIndex >= 0
+      ? `/${parts.slice(0, pluginIndex + 1).join("/")}/`
+      : (parts.length ? `/${parts[0]}/` : rawEndpoint);
   }
 
   if (!confirm("Do You Want To Uninstall this plugin: \n\n"+pluginElement.querySelector(".app-name").innerText+": "+pluginElement.querySelector(".app-description").innerText)) {
@@ -1437,7 +1444,7 @@ async function renderPluginsList() {
           const plgWrapper = document.createElement("div");
           plgWrapper.innerHTML = `
         <plugin-info>
-          <div class="plugin" endpoint="${plugin.endpointPrefix}${plgJson.entry}">
+          <div class="plugin" data-prefix="${plugin.endpointPrefix}" endpoint="${plugin.endpointPrefix}${plgJson.entry}">
             <div class="plugin-icon center">
               <!-- استخدام onerror لعرض أيقونة افتراضية في حال لم تكن الصورة موجودة -->
               <img src="${plugin.endpointPrefix}${plgJson.icon}" alt="${plugin.app_name}">
