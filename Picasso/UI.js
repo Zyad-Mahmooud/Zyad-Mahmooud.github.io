@@ -1227,7 +1227,7 @@ iframe.addEventListener('load', () => {
         .then(() => console.log("Plugin initialized!"))
         .catch(console.error);
 }, { once: true });
-      iframe.src = this.querySelector("[endpoint]").getAttribute("endpoint");
+      iframe.src = "/Picasso"+this.querySelector("[endpoint]").getAttribute("endpoint");
       movable(player.firstChild);
       togglePluginsList();
     plgsMg.dispatchEvent(new Event("click"));
