@@ -1,0 +1,39 @@
+/* شاشات قصيرة (موبايل landscape): الشريط أقرب للحواف */
+@media (max-height: 500px) {
+  .leftnav, .rightnav {
+    max-height: calc(100dvh - 60px);
+  }
+}
+/* شاشات اللمس: 16px يمنع iOS من عمل zoom عند الضغط على الحقل */
+@media (pointer: coarse) {
+  .viewport input[placeholder] {
+    font-size: 16px;
+  }
+}
+
+/* Mobile portrait */
+@media (max-width: 600px) and (orientation: portrait) {
+  .settings-shadow {
+    width: clamp(34px, 10vw, 42px);
+    right: 8px;
+    bottom: 12px;
+  }
+}
+
+/* Mobile landscape */
+@media (max-height: 500px) and (orientation: landscape) {
+  .settings-shadow {
+    width: 34px;
+    right: 8px;
+    bottom: 8px;
+  }
+}
+
+/* Tablets and larger screens */
+@media (min-width: 768px) {
+  .settings-shadow {
+    width: 44px;
+    right: 16px;
+    bottom: 16px;
+  }
+}

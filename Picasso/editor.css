@@ -1,0 +1,13 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+body {
+  display: flex;
+  flex-direction: column;
+}
+.CodeMirror {
+  height: 50vh;
+  display: block;
+  width: 100vw;
+}
