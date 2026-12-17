@@ -1,5 +1,5 @@
 // استيراد مكتبة JSZip لتكون متاحة داخل الـ Service Worker
-importScripts('/lib/scripts/jszip.min.js');
+importScripts('./lib/scripts/jszip.min.js');
 
 const LEGACY_CACHE_PREFIX = 'zip-endpoints-cache-';
 const DB_NAME = 'PluginsRegistryDB';
