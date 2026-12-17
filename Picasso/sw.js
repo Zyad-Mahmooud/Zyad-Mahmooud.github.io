@@ -130,6 +130,13 @@ async function duplicateProject(event) {
 // ───────────── helpers ─────────────
 function getPrefixFromPath(pathname) {
   const parts = pathname.split('/').filter(Boolean);
+  const scopePath = new URL(self.registration.scope).pathname;
+  if (scopePath !== '/' && pathname.startsWith(scopePath)) {
+    const scopedParts = pathname.slice(scopePath.length).split('/').filter(Boolean);
+    if (scopedParts[0]?.startsWith('plg~')) {
+      return `${scopePath}${scopedParts[0]}/`;
+    }
+  }
   if (pathname.startsWith('/projects/') && parts.length >= 2) return `/${parts[0]}/${parts[1]}/`;
   if (parts.length > 1) return `/${parts[0]}/`;
   return '/';
@@ -271,6 +278,57 @@ function normalizePrefix(endpointPrefix) {
   return path.endsWith('/') ? path : `${path}/`;
 }
 
+function migrateLegacyPluginPrefixes() {
+  const scopeUrl = new URL(self.registration.scope);
+  if (scopeUrl.pathname === '/') return Promise.resolve();
+
+  return openDatabase().then((db) => new Promise((resolve, reject) => {
+    const transaction = db.transaction([PLUGINS_STORE, FILES_STORE], 'readwrite');
+    const pluginsStore = transaction.objectStore(PLUGINS_STORE);
+    const filesStore = transaction.objectStore(FILES_STORE);
+    const pluginCursorRequest = pluginsStore.openCursor();
+
+    transaction.oncomplete = resolve;
+    transaction.onerror = () => reject(transaction.error);
+    transaction.onabort = () => reject(transaction.error || new Error('Migration transaction aborted'));
+
+    pluginCursorRequest.onerror = () => transaction.abort();
+    pluginCursorRequest.onsuccess = () => {
+      const pluginCursor = pluginCursorRequest.result;
+      if (!pluginCursor) return;
+
+      const plugin = pluginCursor.value;
+      const oldPrefix = normalizePrefix(plugin.endpointPrefix);
+      if (!/^\/plg~[^/]+\/$/.test(oldPrefix) || oldPrefix.startsWith(scopeUrl.pathname)) {
+        pluginCursor.continue();
+        return;
+      }
+
+      const newPrefix = new URL(oldPrefix.slice(1), scopeUrl).pathname;
+      pluginsStore.delete(oldPrefix);
+      pluginsStore.put({ ...plugin, endpointPrefix: newPrefix });
+
+      const fileCursorRequest = filesStore.index('byPrefix').openCursor(IDBKeyRange.only(oldPrefix));
+      fileCursorRequest.onerror = () => transaction.abort();
+      fileCursorRequest.onsuccess = () => {
+        const fileCursor = fileCursorRequest.result;
+        if (!fileCursor) return;
+
+        const file = fileCursor.value;
+        filesStore.delete(file.pathname);
+        filesStore.put({
+          ...file,
+          pathname: newPrefix + file.pathname.slice(oldPrefix.length),
+          endpointPrefix: newPrefix
+        });
+        fileCursor.continue();
+      };
+
+      pluginCursor.continue();
+    };
+  }));
+}
+
 function buildPathname(endpointPrefix, relativePath) {
   const normalizedPrefix = normalizePrefix(endpointPrefix);
   const cleanPath = String(relativePath).replace(/^\/+/, '');
@@ -403,6 +461,7 @@ self.addEventListener('activate', (event) => {
       );
     }
     await openDatabase();
+    await migrateLegacyPluginPrefixes();
     await self.clients.claim();
   })());
 });
