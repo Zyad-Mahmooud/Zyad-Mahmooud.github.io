@@ -1,17 +1,5 @@
 # Picasso Plugin Development — Complete Developer Guide
 
-**الدليل الكامل لتطوير إضافات Picasso (مُراجَع على الكود المصدري)**
-
-> [!NOTE]
-> This guide was written by reading the actual source of the project
-> (`sw.js`, `UI.js`, `index.html`, `lib/Core/bitcode-core.js`, `lib/Core/History.js`,
-> `addons/Selector Parser/Paint.js`) and **not** only from the earlier documentation.
-> Wherever the code behaves differently from `plugins environment.md`, the difference is called out
-> with a **⚠ Differs from earlier docs** marker and collected in [section 13](#13-documentation-vs-implementation).
-> Statements marked *(inferred)* come from reading the code and should be confirmed at runtime.
-
----
-
 ## Table of Contents
 
 1. [Mental model](#1-mental-model)
