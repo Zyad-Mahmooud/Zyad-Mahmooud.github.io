@@ -27,7 +27,48 @@ function initEntrypoint(el) {
   function makeFullKey(pluginId, key) {
     return `${pluginId}_${String(key)}`;
   }
+  async function uninstallPlugin(pluginId) {
+  // 1. احذف بيانات الإضافة
+  await hostDeletePluginData(pluginId);
+}
+window.uninstallPlugin = uninstallPlugin;
+  async function hostDeletePluginData(pluginId) {
+  const db = await openHostDB();
 
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_NAME, 'readwrite');
+    const store = tx.objectStore(STORE_NAME);
+    const index = store.index('byPluginId');
+
+    const request = index.openKeyCursor(
+      IDBKeyRange.only(pluginId)
+    );
+
+    request.onsuccess = () => {
+      const cursor = request.result;
+
+      if (cursor) {
+        store.delete(cursor.primaryKey);
+        cursor.continue();
+      }
+    };
+
+    tx.oncomplete = () => {
+      db.close();
+      resolve(true);
+    };
+
+    tx.onerror = () => {
+      db.close();
+      reject(tx.error);
+    };
+
+    tx.onabort = () => {
+      db.close();
+      reject(tx.error);
+    };
+  });
+}
   async function hostSet(pluginId, key, value) {
     const db = await openHostDB();
     const fullKey = makeFullKey(pluginId, key);
@@ -539,17 +580,22 @@ Preview.contentWindow.addEventListener("resize",()=>{
   }
 });
 function deleteNode(el) {
-  var target = el.parentElement.node;
-  Entrypoint.FBallTarget = target;
-  Entrypoint.actions.del(target);
+  Entrypoint.FBallTarget = Objects.targetElement;
+  Entrypoint.actions.del(Objects.targetElement);
+}
+function deleteFromTree(e) {
+  if(e.target.closest(".Node").node) {
+     e.target.closest(".Node").node.dispatchEvent(new Event("click"));
+    Entrypoint.actions.del(e.target.closest(".Node").node);
+  }
 }
 function renderDOMCard(el,opt) {
   const NodeCard = render(`<div class="Node" draggable="true">
-<input type="checkbox" onchange="joinOrLeave(this)" ${targets.some(part => el.matches(part.selectorText)) ? "checked" : ""}><b>${el.localName}</b>
-${opt && opt.render ? `<svg onclick="deleteNode(this)" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="-5.0 -10.0 110.0 135.0">
+${opt && opt.render ? `<svg onclick="deleteFromTree(event)" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="-5.0 -10.0 110.0 135.0">
  <path d="m29.125 44.793h-4.207l2.332 36.25c0.20703 3.582 3.207 6.375 6.793 6.375h31.918c3.582 0 6.582-2.793 6.793-6.375l2.332-36.25zm28.168 7.2891c0.042969-1.168 0.95703-2.082 2.168-2 1.168 0.042969 2.043 1.043 2 2.168l-1.082 22.332c-0.042968 1.082-0.95703 1.957-2.082 1.957h-0.082031c-1.168-0.042968-2.043-1.043-2-2.168zm-16.75-2c1.332-0.125 2.125 0.83203 2.168 2l1.082 22.293c0.042969 1.125-0.83203 2.125-2 2.168h-0.082031c-1.125 0-2.043-0.875-2.082-1.957l-1.082-22.332c-0.046875-1.1289 0.82812-2.1289 1.9961-2.1719z"/>
  <path d="m70.918 22.957h-5.207v-4.168l-0.003907-0.20703c0-3.332-2.707-6-6-6h-19.414c-3.293 0-6 2.668-6 6v4.375h-5.2109c-4.75 0-8.625 3.875-8.625 8.625v4.793c0 2.332 1.875 4.207 4.207 4.25h50.668c2.332-0.042969 4.207-1.918 4.207-4.25l0.003907-4.793c0-4.75-3.875-8.625-8.625-8.625zm-32.461-4.1641v-0.21094c0-1 0.83203-1.832 1.832-1.832h19.418c1 0 1.832 0.83203 1.832 1.832v4.375h-23.082z"/></svg> ` : ""
 }
+<input type="checkbox" onchange="joinOrLeave(this)" ${targets.some(part => el.matches(part.selectorText)) ? "checked" : ""}><b>${el.localName}</b>
 </div>`);
        NodeCard.node = el;
        NodeCard.cssom = window?.Entrypoint?.cssomOf(el);
@@ -557,34 +603,11 @@ ${opt && opt.render ? `<svg onclick="deleteNode(this)" xmlns="http://www.w3.org/
          if(typeof programs[NodeCard.node.localName] == "function") {
            programs[NodeCard.node.localName](el);
          }
-         if(window?.Entrypoint?.cssomOf(el)[0] && !window?.Entrypoint?.cssomOf(el)[0].isPseudo) {
-           window.Objects.targetRule = createStyleProxy(window?.Entrypoint?.cssomOf(el)[0].rule.style);
-         } else {
-           if(!window.Objects.targetElement.classList.length > 0) {
-             window.Objects.targetElement.classList.add(`pc-${window.Objects.targetElement.localName}-${Math.random().toString(36).substring(2, 8)}`);
-           }
-           window.Objects.targetRule = Entrypoint.importRule(`.${window.Objects.targetElement.classList[0]}`);
-         }
-         window.Objects.targetElement = new Proxy(NodeCard.node,{
-        get: (t,p) => {
-          return t[p];
-        },
-        set: (t,p,v) => {
-          const oldValue = v;
-          Notification({
-                target: t,
-                prop: p,
-                value: v,
-                oldValue,
-                trigger: "property",
-                type: "DOM"
-              });
-          t[p] = v;
-          return v;
-          }
-        });
-        console.log("ref updated");
+        NodeCard.node.dispatchEvent(new Event("click"));
+
        });
+    if(opt && opt.render) {
+    }
        if(!Array.from(document.querySelectorAll(".Nodes .Node")).some(Card => Card.node == el)) {
           document.querySelector(".Nodes").appendChild(NodeCard);
         }
@@ -667,9 +690,11 @@ if(typeof onChange == "function") {
 }
 window.parent.document.querySelector(".Nodes").addEventListener("click",(click)=>{
   if(click.target.matches(".Node")) {
+    Picasso.history.shouldRecord = false;
     click.target.node.classList.add('Picasso-Targeting-highlight');
     setTimeout(function() {
       click.target.node.classList.remove('Picasso-Targeting-highlight');
+      Picasso.history.shouldRecord = true;
     }, 800);
     var old = {...window.Objects};
     window.parent.Objects.targetElement = new Proxy(old.targetElement,{
@@ -1213,8 +1238,9 @@ customElements.define("plugin-info",class PicassoPluginCard extends HTMLElement 
         const player = document.createElement("container");
         player.innerHTML = `<div id="plugin-player" style="display: flex;">
   <div class="whitespace">
-    <nav>
+    <nav style="display: flex;">
       <button class="close-items" onclick="toggleSandbox(this);">&times;</button>
+      <p class="process-name">${this.querySelector(".app-name").innerText}: <span class="app-name-description">${this.querySelector(".app-description").innerText}</span></p>
     </nav>
   </div>
   <iframe id="sandbox" src="/plugins/plg~uus907201"></iframe>
@@ -1406,6 +1432,9 @@ function unstallPlugin(el) {
     type: "DELETE_ZIP",
     endpointPrefix
   });
+  uninstallPlugin(endpointPrefix).then(()=>{
+    console.log(endpointPrefix,"plugin data deleted");
+  });
 }
 
 
@@ -1443,8 +1472,8 @@ async function renderPluginsList() {
               <img src="${plugin.endpointPrefix}${plgJson.icon}" alt="${plugin.app_name}">
             </div>
             <div class="info">
-              <p class="app-name">${plgJson.app_name}</p>
-              <p class="app-description">${plgJson.description}</p>
+              <p class="app-name">${plgJson.app_name || "no name"}</p>
+              <p class="app-description">${plgJson.description || "no description"}</p>
             </div>
 <div onclick="unstallPlugin(this)" class="danger-zone center">&times;</div>
           </div>
@@ -1492,8 +1521,10 @@ function toggleCodeEditor() {
   CE.style.transform = "";
   CE.style.display = isHidden ? "flex" : "none";
   if(Entrypoint) {
+    Picasso.history.shouldRecord = false;
     win.HTMLEditor.setValue(Entrypoint.exportHTML());
-  win.CSSEditor.setValue(Entrypoint.exportCSS());
+    win.CSSEditor.setValue(Entrypoint.exportCSS());
+    Picasso.history.shouldRecord = true;
   }
 }
 window.addEventListener("picasso:ready",()=>{
@@ -1531,4 +1562,22 @@ function toggleSettings() {
 }
 function setCodeMirrorTheme(theme) {
   document.querySelector("#Code-Editor-frame").contentWindow.setTheme(theme);
+}
+function updateRule(pseudo) {
+  if(pseudo != "main") {
+    var L = Objects.cssRules.filter(rule =>
+  rule.isPseudo &&
+  String(rule.pseudo).includes(String(pseudo).replaceAll(":", ""))
+);
+  if(L[0] && L[0].rule) {
+    Objects.targetRule = L[0].rule.style;
+  } else {
+    if(!Objects.targetElement.classList[0]) {
+        Objects.targetElement.classList.add(`${Objects.targetElement.localName}-${Math.random().toString(36).substring(2, 7)}`);
+    }
+    Objects.targetRule = Entrypoint.importRule("."+Objects.targetElement.classList[0]+pseudo);
+  }
+  } else {
+    Objects.targetElement.dispatchEvent(new Event("click"));
+  }
 }

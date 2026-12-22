@@ -192,9 +192,9 @@ function showColoring(e) {
 let found = 0; 
 let notFound = 0;
 let output = "";
-function createApp() {
-Object.keys(window.CSSProps).forEach((prop)=>{
-       let property = window.CSSProps[prop];
+function createApp(obj) {
+Object.keys(obj).forEach((prop)=>{
+       let property = obj[prop];
         prop = prop.replaceAll("_","");
         var container = document.querySelector(`#${property.group}`);
         if(!container) {
@@ -213,11 +213,11 @@ Object.keys(window.CSSProps).forEach((prop)=>{
       return "px";
     }
   })()}"></range-input>`,
-  select:'<select onchange="setProp(this)" class="picasso-select" onfocus="initDefaults(this)"></select>',
+  select:'<select onchange="setProp(this)" class="selectTag" onfocus="initDefaults(this)"></select>',
   color:`<div class="ColorSelector"></div>`,
   file:`<div class="file">
   <input prop="backgroundImage" onchange="uploadThatFile(this)" type="file" id="upload-file-for-css-editor"/>
-  <b style="margin-left: 5px;">backgroundImage</b>
+  <b style="margin-left: 5px;">${property.title || prop}</b>
   <button onclick="returnClick(this);" class="SelectFile-Btn">Select File</button>
   <button prop="backgroundImage" onclick="removeBG(this)" class="RemoveFile-Btn">
     <p>&times;</p>
@@ -231,7 +231,7 @@ text: `<input type="text" oninput="setPropertyValue(this)" onclick="setPropertyV
         let DOM = Parser.parseFromString(HTML,"text/html");
         output = DOM.body.querySelector("*");
         if(output) {
-        	if(output.tagName == "DIV" && output.className == "ColorSelector") {
+        if(output.tagName == "DIV" && output.className == "ColorSelector") {
         	output = document.createElement("div");
         	let element = document.createElement("div");
         	element.className = "ColorSelectorContainer";
@@ -288,103 +288,13 @@ text: `<input type="text" oninput="setPropertyValue(this)" onclick="setPropertyV
         }
     });
 }
-function registeProps(object) {
-Object.keys(object).forEach((prop)=>{
-        let property = object[prop];
-        var container = document.querySelector(`#${property.group}`);
-        if(!container) {
-          insertSection({
-            title: property.group
-          });
-         container = document.querySelector(`#${property.group}`);
-        }
-        let Schema = {
-  range:`<div range-input="true" min="${property.min || 0}" max="${property.max || 1000}" text="width" prop="width" oninput="toValue(this.value)" unit="${(function (){
-    if(property.unit == "") {
-      return "";
-    } else if(property.unit) {
-      return property.unit;
-    } else if(!property.unit) {
-      return "px";
-    }
-  })()}"></div>`,
-  select:'<select onclick="setProp(this)"  onchange="setProp(this)" class="picasso-select"></select>',
-  color:`<div class="ColorSelector"></div>`,
-  file:`<div class="file">
-  <input prop="backgroundImage" onchange="uploadThatFile(this)" type="file" id="upload-file-for-css-editor"/>
-  <button onclick="returnClick(this);" class="SelectFile-Btn">Select File</button>
-  <button prop="backgroundImage" onclick="removeBG(this)" class="RemoveFile-Btn">
-    <p>&times;</p>
-  </button>
-  <p id="filename">no file is selected</p>
-</div>`,
-text: `<input type="text" oninput="setPropertyValue(this)" onclick="setPropertyValue(this)" class="text-input">`
-};
-        if(!container) {
-        	notFound++;
-            //console.log(`#${property.group} container is not found`);
-            insertSection({
-              title: property.group
-            })
-        } else {
-        	found++;
-        	//console.log(`#${property.group} container is found`);
-        }
-        let HTML = Schema[property.type];
-        let Parser = new DOMParser();
-        let DOM = Parser.parseFromString(HTML,"text/html");
-        output = DOM.body.querySelector("*");
-        if(output) {
-        	if(output.tagName == "DIV" && output.className == "ColorSelector") {
-        	output = document.createElement("div");
-        	let element = document.createElement("div");
-        	element.className = "ColorSelectorContainer";
-        	element.innerHTML = `
-        	<div prop="${prop}" class="ColorSelector"></div>
-        	<p class="ColorSelector-title golden-text">${prop}</p>
-        	<p style="margin-left:38px; font-size:10px; margin-top:25px;"><a onclick="event.preventDefault();resetProperty(this)" href="#">Reset</a></p>
-        	`;
-        	output.appendChild(element);
-        }
-        if(output.tagName != "SELECT") {
-     output.setAttribute("prop",prop);
-     output.setAttribute("title",prop);
-     output.setAttribute("propTitle",prop);
-     container?.appendChild(output);
-        } else {
-            property.options.forEach((d)=>{
-                let opt = new Option(d,d);
-                if(output) {
-                  output.appendChild(opt);
-                  output.setAttribute("prop",prop);
-                  output.setAttribute("propTitle",prop);
-                }
-            });
-            let wrapper = document.createElement("div");
-            wrapper.className="Lolos";
-            let txt = document.createElement("label");
-            txt.innerText = prop;
-            txt.className = "prop-propTitle";
-            output.addEventListener("change",(e)=>{
-                toValue({
-                    value:e.target.value,
-                    prop:e.target.getAttribute("prop")
-                });
-            });
-            wrapper?.appendChild(txt);
-            wrapper?.appendChild(output);
-            container?.appendChild(wrapper);
-        }
-        if(output.tagName == "INPUT") {
-          output.placeholder = prop;
-        }
-        }
-    });
+function registeProps(obj) {
+  createApp(obj);
     addElm();
 }
 window.parent.registeProps = registeProps;
 window.addEventListener("load", () => {
-createApp();
+createApp(CSSProps);
 });
 
 

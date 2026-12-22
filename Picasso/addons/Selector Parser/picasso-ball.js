@@ -193,7 +193,7 @@ if(window.parent.Picasso && window.parent.Picasso.history) {
     }
 
     .picasso-menu-item:hover:not(:disabled) {
-      background-image: linear-gradient(135deg, gold, orange);
+      background-image: linear-gradient(135deg, gold, orange, orange);
       color: #111111;
       font-weight: 600;
     }

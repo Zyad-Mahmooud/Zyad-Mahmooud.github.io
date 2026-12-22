@@ -91,9 +91,9 @@ console.log(Paint.exportSheet(d))
     stringify
 };
 const meta = Paint.getMatched(document.querySelector(".meta"),{
-  ignoreTags: true,
-  ignoreGlobals: true,
-  ignorePseudo: true
+  ignoreTags: true, // div, button
+  ignoreGlobals: true, // *
+  ignorePseudo: true // :*
 });
 console.log(meta)
 </script>

@@ -130,7 +130,7 @@ body {
   justify-content: safe center; /* safe: لو زاد المحتوى يبدأ من فوق ويصير scroll بدل ما ينقص */
   overflow-y: auto;
   scrollbar-width: none;
-  transition: 300ms;
+  transition: 200ms;
 }
 .leftnav::-webkit-scrollbar, .rightnav::-webkit-scrollbar {
   display: none;
@@ -178,6 +178,11 @@ body {
   border: none;
   border-radius: 50px;
   font-weight: bold;
+  display: flex;
+  justify-content: center;
+  justify-items: center;
+  align-items: center;
+  align-content: center;
 }
 .rightnav .circle:first-child {
   margin-top: 5px;
@@ -185,9 +190,10 @@ body {
 .rightnav .circle:last-child {
   margin-bottom: 5px;
 }
-.rightnav .circle svg {
+.leftnav .circle button svg {
   fill: #000000;
   transition: 200ms;
+  aspect-ratio: 1/1;
 }
 .rightnav .circle svg:hover {
   fill: rgba(0,0,0,0.526);
@@ -367,21 +373,20 @@ hr {
   fill: red;
 }
 #css-editor {
-  width: 85dvw;
-  height: 50dvh;
+  width: 90dvw;
+  height: 90dvh;
   background-color: var(--favColor);
   background-image: var(--favBgImage);
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
   z-index: 90;
-  border-radius: 20px;
+  border-radius: 5px;
   position: fixed;
-  top: 20px;
-  right: 25px;
   left: auto;
   bottom: auto;
   margin: 0;
   display: none;
   flex-direction: column;
+  corner-shape: squircle;
   resize: both;
   overflow: auto;
 }
@@ -471,7 +476,11 @@ hr {
 #DOM-Tree .Nodes .Node svg {
   fill: white;
   aspect-ratio: 1/1;
+  margin-left: 10px;
+  pointer-events: auto;
+  margin-right: -10px;
   width: 20px;
+  display: block;
 }
 #DOM-Tree .Nodes .Node svg:hover {
   fill: rgba(255,255,255,0.277);
@@ -682,11 +691,12 @@ button:hover, button:has(*:hover) * {
 }
 
 #plugins-manager #plugins-list .plugin {
-  background: rgba(9,9,9,0.25);
-  min-width: 90%;
+  width: 100%;
+  min-width: 0;
   height: 80px;
   min-height: 80px;
-  flex: 0 0 90%;
+  flex: 0 0 100%;
+  box-sizing: border-box;
 
   position: relative;
   border-radius: 10px;
@@ -694,9 +704,10 @@ button:hover, button:has(*:hover) * {
 
   display: flex;
   align-items: center;
-  place-self: center;
+
   color: silver;
   gap: 5px;
+  background: rgba(9,9,9,0.25);
 }
 
 #plugins-manager #plugins-list .plugin .info .app-description {
@@ -742,6 +753,22 @@ button:hover, button:has(*:hover) * {
   place-self: center;
   transition: 800ms;
 }
+#plugin-player  .process-name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-height: 1.5em;
+  line-height: 1.5em;
+  color: silver;
+  transform: translateY(50%);
+  pointer-events: none;
+}
+#plugin-player .app-name-description {
+  color: rgb(77,77,77);
+}
 .whitespace {
   width: 100%;
   height: auto;
@@ -767,10 +794,12 @@ button:hover, button:has(*:hover) * {
   height: 100%;
   background-color: #ffffff;
 }
-plugin-info {
+#plugins-manager #plugins-list plugin-info {
   display: flex;
-  place-self: center;
   justify-content: center;
+  width: 90%;
+  flex: 0 0 auto;
+  box-sizing: border-box;
 }
 .plugins-flexbox-section {
   display: flex;
@@ -792,13 +821,15 @@ plugin-info {
 }
 .danger-zone {
   width: 30px;
-  aspect-ratio: 1/1;
-  border-radius: 5px;
-  margin-right: 10px;
-  border: 1px solid rgba(255,0,0,0.37);
-  color: red;
-  transition: 300ms;
-  flex-shrink: 0;
+aspect-ratio: 1 / 1;
+border-radius: 5px;
+margin-left: auto;
+margin-right: 10px;
+border: 1px solid rgba(255,0,0,0.37);
+color: red;
+transition: 300ms;
+display: flex;
+flex-shrink: 0;
 }
 .danger-zone:hover {
   background-color: rgba(255,0,0,0.576);
@@ -992,4 +1023,14 @@ svg, object {
 }
 .hide {
   display: none;
+}
+#Pseudo {
+  width: fit-content;
+  height: 45px;
+  border: none;
+  background: var(--OrangeGradient);
+  border-radius: 50px;
+  margin-top: 15px;
+  margin-left: 10px;
+  text-align: center;
 }

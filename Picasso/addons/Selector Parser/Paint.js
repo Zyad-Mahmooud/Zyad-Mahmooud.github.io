@@ -627,7 +627,7 @@ Paint.deepCloneNodeWithStyles = function(originalNode, parent) {
   const clones = [clone, ...clone.querySelectorAll("*")];
 
   for (const [index, el] of originals.entries()) {
-    const uniqueClass = `pc-${el.tagName.toLowerCase()}-${Math.random().toString(36).substring(2, 7)}`;
+    const uniqueClass = `pc-${el.localName}-${Math.random().toString(36).substring(2, 7)}`;
     elementsMap.set(el, uniqueClass);
     clonesMap.set(el, clones[index]);
     clones[index].className = uniqueClass;
@@ -841,13 +841,16 @@ Paint.getMatched = function (el, options = {}) {
     if (ignorePseudo && isPseudo) return;
 
     if (!Paint.matchesSelector(el, selectorText)) return;
-
+const xu = CSSSelector.parse(selectorText)
+  .flat()
+  .filter(part => String(part.type).includes("pseudo"));
     rules.push({
       styleSheet: sheet,
       selectorText,
       rule: cssRule,
       index: Paint.indexOf(cssRule),
       isPseudo,
+      pseudo: xu[0] ? xu[0].name : false
     });
   };
 
@@ -888,7 +891,7 @@ Paint.deepClone = function(originalNode) {
     const clones = [clone, ...clone.querySelectorAll("*")];
 
     for (const [index, el] of originals.entries()) {
-        const uniqueClass = `${el.tagName.toLowerCase()}-${Math.random().toString(36).substring(2, 8)}`;
+        const uniqueClass = `${el.localName}-${Math.random().toString(36).substring(2, 8)}`;
         elementsMap.set(el, uniqueClass);
         clones[index].className = uniqueClass;
     }

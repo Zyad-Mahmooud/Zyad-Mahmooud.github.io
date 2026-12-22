@@ -893,6 +893,27 @@ var CSSProps = {
     	type: "text", // يستقبل قيم بسيطة مثل "16/9" أو "1/1" أو "auto" - منقذ حقيقي لكروت الفيديو والصور لتظل متناسقة الأبعاد دائماً!
     	title: "aspect ratio"
     },
+    _aspectRatio: {
+    	group: "Layout",
+    	type: "select", // يستقبل قيم بسيطة مثل "16/9" أو "1/1" أو "auto" - منقذ حقيقي لكروت الفيديو والصور لتظل متناسقة الأبعاد دائماً
+    	options: [
+  "1/1",
+  "2/1",
+  "3/2",
+  "4/3",
+  "5/4",
+  "16/9",
+  "16/10",
+  "21/9",
+  "9/16",
+  "3/4",
+  "4/5",
+  "2/3",
+  "9/21",
+  "auto"
+],
+    	title: "aspect ratio"
+    },
     float: {
     	group: "Layout",
     	type: "select",
@@ -931,11 +952,13 @@ var CSSProps = {
     },
     _backgroundColor: {
       type: "color",
-      group: "Coloring"
+      group: "Coloring",
+      title: "background color"
     },
     backgroundImage: {
       type: "file",
-      group: "background"
+      group: "background",
+      title: "background photo"
     },
     // الصق جوه var CSSProps = { ... } — 32 خاصية جديدة بس (مفيش تكرار مع ملفك)
 

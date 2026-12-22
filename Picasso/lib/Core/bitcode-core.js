@@ -632,7 +632,7 @@ function exportHTML(indentUnit = "  ") {
       }
     });
 
-    if (matchesSelector || String(el.localName).includes("c-")) {
+    if (matchesSelector) {
       el.remove();
     }
   });
@@ -756,6 +756,13 @@ window.returnBackupSheet = returnBackupSheet;
 }
   function onChange(callback) {
     window.parent.functionsList.push(callback);
+    return {
+      callback,
+      unsubscribe: function() {
+        const i = window.parent.functionsList.indexOf(this.callback);
+        delete window.parent.functionsList[i];
+      }
+    };
   }
   onChange.toString = function() {
     return `[Picasso Core]`;
@@ -914,7 +921,7 @@ function returnCSS() {
 }
 function returnHTML() {
 var tempBody = new DOMParser().parseFromString(document.body.outerHTML,"text/html");
-tempBody.querySelectorAll("[data-function],#PFB,c-toggler,c-console").forEach(function(df){
+tempBody.querySelectorAll("[data-function],#PFB").forEach(function(df){
   df.remove();
 });
 tempBody.querySelectorAll(".Picasso-Targeting-highlight").forEach(function(el){
@@ -1014,8 +1021,10 @@ window.addEventListener("load",()=>{
     } else {
       // لا توجد مساحة: تنبيه وحذف
       alert("😯 Grid is full!, keep in mind this operation isn't shown in the history");
+      Picasso.history.shouldRecord = false;
       window.FBallTarget = e.addedNode;
       window.actions.del(e.addedNode);
+      Picasso.history.shouldRecord = true;
     }
 }
 
@@ -1085,6 +1094,64 @@ function resetPaint() {
 function importHTML(html) {
   const parser = new DOMParser();
   const page = parser.parseFromString(html, "text/html");
+  page.head.innerHTML += `<link data-function rel="stylesheet" href="/lib/Style/defaults.css">
+<link data-function rel="stylesheet" href="/lib/Style/items.css" type="text/css" media="all" />
+<script data-function>
+    // وظيفة معالجة الجراديانت عند تحميل السكربت الخاص به
+    function initGradientParser() {
+      window.addEventListener("click", function(event) {
+        if(!event.target.hasAttribute("data-function")) {
+          var G = getComputedStyle(event.target).backgroundImage;
+          if(G != "none") {
+            var Data = JSON.parse(Gradient.parse(G));
+            var Colors = [];
+            Data.stops.forEach((stop) => {
+              Colors.push({ color: stop[0], percentage: stop[1] });
+            });
+
+            var final = {
+              type: Data.type,
+              Angle: (() => {
+                if (Data.type === "linear-gradient") {
+                  return Data.gradientDefinition !== "N/A" ? parseFloat(Data.gradientDefinition) : false;
+                } else if (Data.type === "radial-gradient") {
+                  return Data.gradientDefinition !== "N/A" ? Data.gradientDefinition : "center";
+                }
+                return false;
+              })(),
+              angleType: "from",
+              Shape: Data.type === "radial-gradient" ? (Data.shape || "ellipse") : false,
+              Colors
+            };
+
+            if(typeof window.parent.updateGradientState === "function") {
+              window.parent.updateGradientState(final);
+            }
+          }
+        }
+      });
+    }
+
+    // وظيفة تهيئة الـ Selection
+    function initSelectionCore() {
+      window.addEventListener("load", () => {
+        window.past = { currentHTML: null, currentCSS: null };
+      });
+    }
+  </script>
+<script data-function type="module">
+import { parse, stringify } from '/addons/Selector Parser/Selector Parser.js';
+window.CSSSelector = { parse, stringify };
+</script>
+<script data-function src="/addons/Selector Parser/Paint.js" defer></script>
+<script data-function src="/lib/core/bitcode-core.js" defer></script>
+<script data-function src="/addons/Gradient Parser/index.js" defer onload="initGradientParser()"></script>
+<script data-function src="/addons/Selector Parser/picasso-ball.js" defer onload="initContextMenu();"></script>
+<script data-function src="/lib/core/selection-core.js" defer onload="initSelectionCore()"></script>
+  <script data-function>
+    window.addEventListener("error", function (err) { console.log(err); });
+    window.addEventListener("message", function (err) { console.log(err); });
+  </script>`;
   document.documentElement.replaceWith(page.documentElement.cloneNode(true));
   window.parent.Picasso.history.push({
   html: exportHTML(),

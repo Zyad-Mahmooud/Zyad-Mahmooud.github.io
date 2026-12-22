@@ -1,4 +1,1336 @@
 var componentsList = [
+  {
+  keywords: ["pricing", "plans", "subscription", "pricing table", "saas"],
+  html: `
+<section class="price-section">
+  <header class="price-heading">
+    <div class="price-eyebrow"></div>
+    <div class="price-title"></div>
+    <div class="price-description"></div>
+  </header>
+
+  <div class="price-grid">
+    <article class="price-card">
+      <div class="price-plan-name"></div>
+      <div class="price-plan-description"></div>
+      <div class="price-amount"></div>
+      <div class="price-period"></div>
+      <div class="price-divider"></div>
+      <div class="price-feature"></div>
+      <div class="price-feature"></div>
+      <div class="price-feature"></div>
+      <div class="price-button"></div>
+    </article>
+
+    <article class="price-card price-featured">
+      <div class="price-popular"></div>
+      <div class="price-plan-name"></div>
+      <div class="price-plan-description"></div>
+      <div class="price-amount"></div>
+      <div class="price-period"></div>
+      <div class="price-divider"></div>
+      <div class="price-feature"></div>
+      <div class="price-feature"></div>
+      <div class="price-feature"></div>
+      <div class="price-button"></div>
+    </article>
+
+    <article class="price-card">
+      <div class="price-plan-name"></div>
+      <div class="price-plan-description"></div>
+      <div class="price-amount"></div>
+      <div class="price-period"></div>
+      <div class="price-divider"></div>
+      <div class="price-feature"></div>
+      <div class="price-feature"></div>
+      <div class="price-feature"></div>
+      <div class="price-button"></div>
+    </article>
+  </div>
+</section>
+`,
+  css: `
+.price-section {
+  padding: 80px 6%;
+  background: #f7f7f8;
+  font-family: sans-serif;
+  color: #222;
+}
+
+.price-heading {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.price-eyebrow {
+  width: 100px;
+  height: 14px;
+  background: #bbb;
+  margin: 0 auto 18px;
+}
+
+.price-title {
+  width: min(420px, 90%);
+  height: 38px;
+  background: #333;
+  margin: 0 auto 18px;
+}
+
+.price-description {
+  width: min(520px, 90%);
+  height: 14px;
+  background: #ddd;
+  margin: auto;
+}
+
+.price-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  max-width: 1100px;
+  margin: auto;
+  align-items: stretch;
+}
+
+.price-card {
+  position: relative;
+  background: #fff;
+  padding: 32px 25px;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.price-featured {
+  border: 2px solid #333;
+  transform: translateY(-10px);
+}
+
+.price-popular {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 110px;
+  height: 20px;
+  background: #333;
+  border-radius: 20px;
+}
+
+.price-plan-name {
+  width: 90px;
+  height: 20px;
+  background: #bbb;
+  margin-bottom: 12px;
+}
+
+.price-plan-description {
+  width: 100%;
+  height: 12px;
+  background: #e5e5e5;
+  margin-bottom: 28px;
+}
+
+.price-amount {
+  width: 130px;
+  height: 42px;
+  background: #333;
+  margin-bottom: 10px;
+}
+
+.price-period {
+  width: 80px;
+  height: 12px;
+  background: #ddd;
+}
+
+.price-divider {
+  height: 1px;
+  background: #eee;
+  margin: 25px 0;
+}
+
+.price-feature {
+  height: 13px;
+  width: 90%;
+  background: #e2e2e2;
+  margin-bottom: 17px;
+}
+
+.price-button {
+  height: 42px;
+  background: #333;
+  border-radius: 6px;
+  margin-top: auto;
+  margin-top: 25px;
+}
+
+@media (max-width: 760px) {
+  .price-grid {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    gap: 28px;
+  }
+
+  .price-featured {
+    transform: none;
+  }
+}
+`
+},
+{
+  keywords: ["testimonials", "reviews", "feedback", "customer stories", "social proof"],
+  html: `
+<section class="review-section">
+  <header class="review-header">
+    <div class="review-label"></div>
+    <div class="review-heading"></div>
+    <div class="review-subheading"></div>
+  </header>
+
+  <div class="review-layout">
+    <article class="review-main">
+      <div class="review-stars"></div>
+      <div class="review-quote"></div>
+      <div class="review-quote"></div>
+      <div class="review-quote review-quote-short"></div>
+
+      <div class="review-author">
+        <div class="review-avatar"></div>
+        <div class="review-author-info">
+          <div class="review-author-name"></div>
+          <div class="review-author-role"></div>
+        </div>
+      </div>
+    </article>
+
+    <div class="review-side">
+      <article class="review-small-card">
+        <div class="review-stars"></div>
+        <div class="review-line"></div>
+        <div class="review-line review-line-short"></div>
+        <div class="review-author">
+          <div class="review-avatar"></div>
+          <div class="review-author-info">
+            <div class="review-author-name"></div>
+            <div class="review-author-role"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="review-small-card">
+        <div class="review-stars"></div>
+        <div class="review-line"></div>
+        <div class="review-line review-line-short"></div>
+        <div class="review-author">
+          <div class="review-avatar"></div>
+          <div class="review-author-info">
+            <div class="review-author-name"></div>
+            <div class="review-author-role"></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+`,
+  css: `
+.review-section {
+  padding: 80px 8%;
+  background: #f2f3f5;
+  font-family: sans-serif;
+  color: #222;
+}
+
+.review-header {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.review-label {
+  width: 90px;
+  height: 14px;
+  background: #bbb;
+  margin: 0 auto 18px;
+}
+
+.review-heading {
+  width: min(360px, 90%);
+  height: 36px;
+  background: #333;
+  margin: 0 auto 15px;
+}
+
+.review-subheading {
+  width: min(450px, 90%);
+  height: 13px;
+  background: #ddd;
+  margin: auto;
+}
+
+.review-layout {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 22px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.review-main,
+.review-small-card {
+  background: #fff;
+  border: 1px solid #e6e6e6;
+  border-radius: 12px;
+  padding: 30px;
+}
+
+.review-main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.review-stars {
+  width: 110px;
+  height: 18px;
+  background: #e2b75d;
+  border-radius: 3px;
+  margin-bottom: 25px;
+}
+
+.review-quote {
+  height: 19px;
+  width: 100%;
+  background: #d8d8d8;
+  margin-bottom: 12px;
+}
+
+.review-quote-short {
+  width: 65%;
+}
+
+.review-author {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 30px;
+}
+
+.review-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #ccc;
+  flex-shrink: 0;
+}
+
+.review-author-info {
+  flex: 1;
+}
+
+.review-author-name {
+  width: 110px;
+  height: 13px;
+  background: #555;
+  margin-bottom: 8px;
+}
+
+.review-author-role {
+  width: 80px;
+  height: 10px;
+  background: #ddd;
+}
+
+.review-side {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.review-small-card {
+  flex: 1;
+}
+
+.review-line {
+  height: 13px;
+  background: #ddd;
+  margin-bottom: 10px;
+}
+
+.review-line-short {
+  width: 65%;
+}
+
+@media (max-width: 700px) {
+  .review-layout {
+    grid-template-columns: 1fr;
+  }
+}
+`
+},
+{
+  keywords: ["timeline", "experience", "career history", "resume", "work history"],
+  html: `
+<section class="timeline-section">
+  <header class="timeline-header">
+    <div class="timeline-eyebrow"></div>
+    <div class="timeline-title"></div>
+    <div class="timeline-description"></div>
+  </header>
+
+  <div class="timeline-list">
+    <article class="timeline-item">
+      <div class="timeline-date"></div>
+      <div class="timeline-marker"></div>
+      <div class="timeline-content">
+        <div class="timeline-company"></div>
+        <div class="timeline-role"></div>
+        <div class="timeline-text"></div>
+        <div class="timeline-text timeline-text-short"></div>
+      </div>
+    </article>
+
+    <article class="timeline-item">
+      <div class="timeline-date"></div>
+      <div class="timeline-marker"></div>
+      <div class="timeline-content">
+        <div class="timeline-company"></div>
+        <div class="timeline-role"></div>
+        <div class="timeline-text"></div>
+        <div class="timeline-text timeline-text-short"></div>
+      </div>
+    </article>
+
+    <article class="timeline-item">
+      <div class="timeline-date"></div>
+      <div class="timeline-marker"></div>
+      <div class="timeline-content">
+        <div class="timeline-company"></div>
+        <div class="timeline-role"></div>
+        <div class="timeline-text"></div>
+        <div class="timeline-text timeline-text-short"></div>
+      </div>
+    </article>
+  </div>
+</section>
+`,
+  css: `
+.timeline-section {
+  padding: 80px 10%;
+  background: #fff;
+  color: #222;
+  font-family: sans-serif;
+}
+
+.timeline-header {
+  margin-bottom: 50px;
+}
+
+.timeline-eyebrow {
+  width: 90px;
+  height: 13px;
+  background: #bbb;
+  margin-bottom: 18px;
+}
+
+.timeline-title {
+  width: 300px;
+  max-width: 90%;
+  height: 36px;
+  background: #333;
+  margin-bottom: 15px;
+}
+
+.timeline-description {
+  width: 420px;
+  max-width: 90%;
+  height: 13px;
+  background: #ddd;
+}
+
+.timeline-list {
+  max-width: 850px;
+  margin: auto;
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 100px 24px 1fr;
+  gap: 20px;
+  min-height: 150px;
+}
+
+.timeline-date {
+  width: 75px;
+  height: 15px;
+  background: #bbb;
+  margin-top: 8px;
+}
+
+.timeline-marker {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #333;
+  position: relative;
+  margin: 5px auto 0;
+}
+
+.timeline-marker::after {
+  content: "";
+  position: absolute;
+  width: 2px;
+  top: 14px;
+  bottom: -140px;
+  left: 6px;
+  background: #ddd;
+}
+
+.timeline-item:last-child .timeline-marker::after {
+  display: none;
+}
+
+.timeline-content {
+  padding: 0 0 35px;
+  border-bottom: 1px solid #eee;
+}
+
+.timeline-company {
+  width: 130px;
+  height: 15px;
+  background: #ddd;
+  margin-bottom: 12px;
+}
+
+.timeline-role {
+  width: 220px;
+  max-width: 90%;
+  height: 25px;
+  background: #333;
+  margin-bottom: 15px;
+}
+
+.timeline-text {
+  width: 100%;
+  height: 12px;
+  background: #e5e5e5;
+  margin-bottom: 9px;
+}
+
+.timeline-text-short {
+  width: 65%;
+}
+
+@media (max-width: 600px) {
+  .timeline-item {
+    grid-template-columns: 18px 1fr;
+    gap: 15px;
+  }
+
+  .timeline-date {
+    grid-column: 2;
+    grid-row: 1;
+    margin-bottom: 10px;
+  }
+
+  .timeline-marker {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .timeline-content {
+    grid-column: 2;
+  }
+}
+`
+},
+{
+  keywords: ["project detail", "case study", "project showcase", "creative portfolio", "project overview"],
+  html: `
+<article class="project-detail">
+  <header class="project-detail-header">
+    <div class="project-category"></div>
+    <div class="project-title"></div>
+    <div class="project-summary"></div>
+  </header>
+
+  <div class="project-hero-image">
+    PROJECT HERO IMAGE
+  </div>
+
+  <div class="project-meta">
+    <div class="project-meta-item">
+      <div class="project-meta-label"></div>
+      <div class="project-meta-value"></div>
+    </div>
+    <div class="project-meta-item">
+      <div class="project-meta-label"></div>
+      <div class="project-meta-value"></div>
+    </div>
+    <div class="project-meta-item">
+      <div class="project-meta-label"></div>
+      <div class="project-meta-value"></div>
+    </div>
+  </div>
+
+  <section class="project-body">
+    <div class="project-body-heading"></div>
+    <div class="project-body-text"></div>
+    <div class="project-body-text"></div>
+    <div class="project-body-text project-body-text-short"></div>
+
+    <div class="project-gallery">
+      <div class="project-gallery-image"></div>
+      <div class="project-gallery-image"></div>
+    </div>
+  </section>
+</article>
+`,
+  css: `
+.project-detail {
+  padding: 70px 8%;
+  background: #fff;
+  color: #222;
+  font-family: sans-serif;
+}
+
+.project-detail-header {
+  max-width: 850px;
+  margin: 0 auto 40px;
+}
+
+.project-category {
+  width: 100px;
+  height: 14px;
+  background: #aaa;
+  margin-bottom: 20px;
+}
+
+.project-title {
+  width: 70%;
+  height: 45px;
+  background: #333;
+  margin-bottom: 20px;
+}
+
+.project-summary {
+  width: 85%;
+  height: 16px;
+  background: #ddd;
+}
+
+.project-hero-image {
+  max-width: 1100px;
+  height: 480px;
+  margin: auto;
+  background: #dedede;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #888;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.project-meta {
+  max-width: 1100px;
+  margin: 35px auto 70px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid #eee;
+}
+
+.project-meta-label {
+  width: 70px;
+  height: 12px;
+  background: #ddd;
+  margin-bottom: 10px;
+}
+
+.project-meta-value {
+  width: 120px;
+  height: 15px;
+  background: #555;
+}
+
+.project-body {
+  max-width: 850px;
+  margin: auto;
+}
+
+.project-body-heading {
+  width: 220px;
+  height: 27px;
+  background: #333;
+  margin-bottom: 25px;
+}
+
+.project-body-text {
+  height: 14px;
+  background: #e2e2e2;
+  margin-bottom: 12px;
+}
+
+.project-body-text-short {
+  width: 60%;
+}
+
+.project-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.project-gallery-image {
+  height: 260px;
+  background: #ddd;
+}
+
+@media (max-width: 650px) {
+  .project-hero-image {
+    height: 280px;
+  }
+
+  .project-meta {
+    grid-template-columns: 1fr;
+  }
+
+  .project-gallery {
+    grid-template-columns: 1fr;
+  }
+}
+`
+},
+{
+  keywords: ["product detail", "ecommerce product", "product page", "product showcase", "buy section"],
+  html: `
+<section class="product-detail">
+  <div class="product-media">
+    <div class="product-main-image">PRODUCT IMAGE</div>
+    <div class="product-thumbnails">
+      <div class="product-thumbnail"></div>
+      <div class="product-thumbnail"></div>
+      <div class="product-thumbnail"></div>
+    </div>
+  </div>
+
+  <div class="product-information">
+    <div class="product-category"></div>
+    <div class="product-name"></div>
+    <div class="product-rating"></div>
+    <div class="product-price"></div>
+    <div class="product-description"></div>
+    <div class="product-description product-description-short"></div>
+
+    <div class="product-options">
+      <div class="product-option-label"></div>
+      <div class="product-option-values">
+        <div class="product-option"></div>
+        <div class="product-option"></div>
+        <div class="product-option"></div>
+      </div>
+    </div>
+
+    <div class="product-actions">
+      <div class="product-quantity"></div>
+      <div class="product-add-button"></div>
+    </div>
+  </div>
+</section>
+`,
+  css: `
+.product-detail {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 55px;
+  padding: 70px 8%;
+  background: #fff;
+  color: #222;
+  font-family: sans-serif;
+}
+
+.product-main-image {
+  height: 480px;
+  background: #eee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.product-thumbnails {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.product-thumbnail {
+  height: 100px;
+  background: #ddd;
+}
+
+.product-information {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 15px;
+}
+
+.product-category {
+  width: 90px;
+  height: 13px;
+  background: #bbb;
+  margin-bottom: 18px;
+}
+
+.product-name {
+  width: 90%;
+  height: 38px;
+  background: #333;
+  margin-bottom: 18px;
+}
+
+.product-rating {
+  width: 120px;
+  height: 15px;
+  background: #e5c06d;
+  margin-bottom: 25px;
+}
+
+.product-price {
+  width: 110px;
+  height: 30px;
+  background: #555;
+  margin-bottom: 20px;
+}
+
+.product-description {
+  width: 100%;
+  height: 13px;
+  background: #ddd;
+  margin-bottom: 9px;
+}
+
+.product-description-short {
+  width: 65%;
+}
+
+.product-options {
+  margin-top: 30px;
+  width: 100%;
+}
+
+.product-option-label {
+  width: 90px;
+  height: 13px;
+  background: #bbb;
+  margin-bottom: 15px;
+}
+
+.product-option-values {
+  display: flex;
+  gap: 12px;
+}
+
+.product-option {
+  width: 42px;
+  height: 42px;
+  border: 1px solid #ccc;
+  background: #eee;
+}
+
+.product-actions {
+  display: flex;
+  width: 100%;
+  gap: 12px;
+  margin-top: 35px;
+}
+
+.product-quantity {
+  width: 90px;
+  height: 48px;
+  background: #eee;
+  border: 1px solid #ddd;
+}
+
+.product-add-button {
+  flex: 1;
+  height: 48px;
+  background: #222;
+}
+
+@media (max-width: 750px) {
+  .product-detail {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 40px 6%;
+  }
+
+  .product-main-image {
+    height: 340px;
+  }
+}
+`
+},
+{
+  keywords: ["masonry", "visual archive", "image gallery", "creative gallery", "photography"],
+  html: `
+<section class="archive-section">
+  <header class="archive-header">
+    <div class="archive-title"></div>
+    <div class="archive-description"></div>
+  </header>
+
+  <div class="archive-grid">
+    <div class="archive-item archive-tall">
+      <div class="archive-image">IMAGE 01</div>
+      <div class="archive-caption"></div>
+    </div>
+
+    <div class="archive-item">
+      <div class="archive-image">IMAGE 02</div>
+      <div class="archive-caption"></div>
+    </div>
+
+    <div class="archive-item archive-wide">
+      <div class="archive-image">IMAGE 03</div>
+      <div class="archive-caption"></div>
+    </div>
+
+    <div class="archive-item">
+      <div class="archive-image">IMAGE 04</div>
+      <div class="archive-caption"></div>
+    </div>
+
+    <div class="archive-item archive-tall">
+      <div class="archive-image">IMAGE 05</div>
+      <div class="archive-caption"></div>
+    </div>
+
+    <div class="archive-item">
+      <div class="archive-image">IMAGE 06</div>
+      <div class="archive-caption"></div>
+    </div>
+  </div>
+</section>
+`,
+  css: `
+.archive-section {
+  padding: 65px 7%;
+  background: #f8f8f6;
+  color: #222;
+  font-family: sans-serif;
+}
+
+.archive-header {
+  margin-bottom: 35px;
+}
+
+.archive-title {
+  width: 240px;
+  height: 35px;
+  background: #333;
+  margin-bottom: 15px;
+}
+
+.archive-description {
+  width: 350px;
+  max-width: 90%;
+  height: 13px;
+  background: #ddd;
+}
+
+.archive-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 180px;
+  grid-auto-flow: dense;
+  gap: 18px;
+}
+
+.archive-item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.archive-image {
+  flex: 1;
+  background: #ddd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #888;
+  font-size: 12px;
+}
+
+.archive-caption {
+  height: 12px;
+  width: 65%;
+  background: #bbb;
+  margin-top: 10px;
+}
+
+.archive-tall {
+  grid-row: span 2;
+}
+
+.archive-wide {
+  grid-column: span 2;
+}
+
+@media (max-width: 700px) {
+  .archive-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .archive-wide {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 430px) {
+  .archive-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 230px;
+  }
+
+  .archive-wide,
+  .archive-tall {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+`
+},
+{
+  keywords: ["presentation", "pitch deck", "cover slide", "title slide", "conference"],
+  html: `
+<section class="presentation-cover">
+  <div class="presentation-top">
+    <div class="presentation-brand"></div>
+    <div class="presentation-index"></div>
+  </div>
+
+  <div class="presentation-main">
+    <div class="presentation-label"></div>
+    <div class="presentation-title"></div>
+    <div class="presentation-title presentation-title-short"></div>
+    <div class="presentation-subtitle"></div>
+  </div>
+
+  <div class="presentation-bottom">
+    <div class="presentation-author"></div>
+    <div class="presentation-date"></div>
+  </div>
+
+  <div class="presentation-decoration">
+    <div class="presentation-shape presentation-shape-one"></div>
+    <div class="presentation-shape presentation-shape-two"></div>
+    <div class="presentation-shape presentation-shape-three"></div>
+  </div>
+</section>
+`,
+  css: `
+.presentation-cover {
+  position: relative;
+  min-height: 620px;
+  padding: 40px 7%;
+  background: #171717;
+  color: #fff;
+  font-family: sans-serif;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+.presentation-top,
+.presentation-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.presentation-brand {
+  width: 110px;
+  height: 20px;
+  background: #777;
+}
+
+.presentation-index {
+  width: 45px;
+  height: 14px;
+  background: #555;
+}
+
+.presentation-main {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+}
+
+.presentation-label {
+  width: 120px;
+  height: 15px;
+  background: #777;
+  margin-bottom: 25px;
+}
+
+.presentation-title {
+  width: 100%;
+  height: 65px;
+  background: #eee;
+  margin-bottom: 15px;
+}
+
+.presentation-title-short {
+  width: 70%;
+}
+
+.presentation-subtitle {
+  width: 65%;
+  height: 16px;
+  background: #777;
+  margin-top: 30px;
+}
+
+.presentation-author,
+.presentation-date {
+  width: 120px;
+  height: 14px;
+  background: #666;
+}
+
+.presentation-decoration {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  right: -100px;
+  top: 120px;
+  opacity: .45;
+}
+
+.presentation-shape {
+  position: absolute;
+  border: 2px solid #aaa;
+  border-radius: 50%;
+}
+
+.presentation-shape-one {
+  width: 300px;
+  height: 300px;
+  right: 0;
+  top: 0;
+}
+
+.presentation-shape-two {
+  width: 220px;
+  height: 220px;
+  right: 40px;
+  top: 40px;
+}
+
+.presentation-shape-three {
+  width: 120px;
+  height: 120px;
+  right: 90px;
+  top: 90px;
+  background: #444;
+}
+
+@media (max-width: 600px) {
+  .presentation-cover {
+    min-height: 520px;
+    padding: 30px 6%;
+  }
+
+  .presentation-decoration {
+    right: -220px;
+    opacity: .25;
+  }
+
+  .presentation-title {
+    height: 45px;
+  }
+}
+`
+},
+{
+  keywords: ["feature comparison", "comparison table", "plans comparison", "product matrix", "specifications"],
+  html: `
+<section class="comparison-section">
+  <header class="comparison-header">
+    <div class="comparison-title"></div>
+    <div class="comparison-description"></div>
+  </header>
+
+  <div class="comparison-table">
+    <div class="comparison-row comparison-head">
+      <div class="comparison-cell comparison-feature-name"></div>
+      <div class="comparison-cell"><div class="comparison-plan"></div></div>
+      <div class="comparison-cell comparison-highlight"><div class="comparison-plan"></div></div>
+      <div class="comparison-cell"><div class="comparison-plan"></div></div>
+    </div>
+
+    <div class="comparison-row">
+      <div class="comparison-cell comparison-feature-name"></div>
+      <div class="comparison-cell"><div class="comparison-check"></div></div>
+      <div class="comparison-cell comparison-highlight"><div class="comparison-check"></div></div>
+      <div class="comparison-cell"><div class="comparison-cross"></div></div>
+    </div>
+
+    <div class="comparison-row">
+      <div class="comparison-cell comparison-feature-name"></div>
+      <div class="comparison-cell"><div class="comparison-cross"></div></div>
+      <div class="comparison-cell comparison-highlight"><div class="comparison-check"></div></div>
+      <div class="comparison-cell"><div class="comparison-check"></div></div>
+    </div>
+
+    <div class="comparison-row">
+      <div class="comparison-cell comparison-feature-name"></div>
+      <div class="comparison-cell"><div class="comparison-check"></div></div>
+      <div class="comparison-cell comparison-highlight"><div class="comparison-check"></div></div>
+      <div class="comparison-cell"><div class="comparison-cross"></div></div>
+    </div>
+
+    <div class="comparison-row">
+      <div class="comparison-cell comparison-feature-name"></div>
+      <div class="comparison-cell"><div class="comparison-cross"></div></div>
+      <div class="comparison-cell comparison-highlight"><div class="comparison-check"></div></div>
+      <div class="comparison-cell"><div class="comparison-check"></div></div>
+    </div>
+  </div>
+</section>
+`,
+  css: `
+.comparison-section {
+  padding: 70px 6%;
+  background: #fff;
+  color: #222;
+  font-family: sans-serif;
+}
+
+.comparison-header {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.comparison-title {
+  width: 300px;
+  max-width: 90%;
+  height: 36px;
+  background: #333;
+  margin: 0 auto 15px;
+}
+
+.comparison-description {
+  width: 400px;
+  max-width: 90%;
+  height: 13px;
+  background: #ddd;
+  margin: auto;
+}
+
+.comparison-table {
+  max-width: 950px;
+  margin: auto;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.comparison-row {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(3, 1fr);
+  min-height: 65px;
+  border-bottom: 1px solid #eee;
+}
+
+.comparison-row:last-child {
+  border-bottom: 0;
+}
+
+.comparison-head {
+  min-height: 80px;
+  background: #f7f7f7;
+}
+
+.comparison-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  border-right: 1px solid #eee;
+}
+
+.comparison-cell:last-child {
+  border-right: 0;
+}
+
+.comparison-feature-name {
+  justify-content: flex-start;
+}
+
+.comparison-feature-name::after {
+  content: "";
+  width: 75%;
+  height: 12px;
+  background: #ccc;
+}
+
+.comparison-plan {
+  width: 75px;
+  height: 18px;
+  background: #555;
+}
+
+.comparison-highlight {
+  background: #f0f0f0;
+}
+
+.comparison-check,
+.comparison-cross {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #333;
+}
+
+.comparison-cross {
+  background: #ddd;
+}
+
+@media (max-width: 600px) {
+  .comparison-section {
+    padding: 50px 12px;
+  }
+
+  .comparison-row {
+    grid-template-columns: 1.2fr repeat(3, .8fr);
+    min-height: 55px;
+  }
+
+  .comparison-cell {
+    padding: 8px 4px;
+  }
+
+  .comparison-plan {
+    width: 45px;
+  }
+}
+`
+},
 {
   css: `
     /* الحاوية الرئيسية (المملكة) */

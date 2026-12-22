@@ -914,7 +914,7 @@ insertController({
     text-align: center;
     color: transparent;
     background-clip: text;
-    border: 1px solid gold;
+    box-shadow: inset 0 0 20px black;
   }
   * {
     outline: none;
@@ -1639,21 +1639,6 @@ insertController({
       
     }
   });
-insertController({
-  section: "Layout",
-  html: `
-   <range-input unit="px" min="0" max="1000" title="Size" data-prop="Size"></range-input>
-  `,
-  onChange: function(container,trigger) {
-    if(window.parent.Objects) {
-        if(window.parent.Objects.targetRule) {
-          
-          window.parent.Objects.targetRule.width = container.querySelector(`[title="Size"]`).getAttribute("range-value");
-          window.parent.Objects.targetRule.height = container.querySelector(`[title="Size"]`).getAttribute("range-value");
-        }
-      }
-  }
-});
 insertController({
   section: "typography",
   html: `
