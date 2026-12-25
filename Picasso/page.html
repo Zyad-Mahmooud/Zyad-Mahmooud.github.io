@@ -1,8 +1,8 @@
 <html>
 <head>
   <title>Page</title>
-<link data-function rel="stylesheet" href="/lib/Style/defaults.css">
-<link data-function rel="stylesheet" href="/lib/Style/items.css" type="text/css" media="all" />
+<link data-function rel="stylesheet" href="./lib/Style/defaults.css">
+<link data-function rel="stylesheet" href="./lib/Style/items.css" type="text/css" media="all" />
 <script data-function>
     // وظيفة معالجة الجراديانت عند تحميل السكربت الخاص به
     function initGradientParser() {
@@ -47,14 +47,14 @@
     }
   </script>
 <script data-function type="module">
-import { parse, stringify } from '/addons/Selector Parser/Selector Parser.js';
+import { parse, stringify } from './addons/Selector Parser/Selector Parser.js';
 window.CSSSelector = { parse, stringify };
 </script>
-<script data-function src="/addons/Selector Parser/Paint.js" defer></script>
-<script data-function src="/lib/Core/bitcode-core.js" defer></script>
-<script data-function src="/addons/Gradient Parser/index.js" defer onload="initGradientParser()"></script>
-<script data-function src="/addons/Selector Parser/picasso-ball.js" defer onload="initContextMenu();"></script>
-<script data-function src="/lib/core/selection-core.js" defer onload="initSelectionCore()"></script>
+<script data-function src="./addons/Selector Parser/Paint.js" defer></script>
+<script data-function src="./lib/Core/bitcode-core.js" defer></script>
+<script data-function src="./addons/Gradient Parser/index.js" defer onload="initGradientParser()"></script>
+<script data-function src="./addons/Selector Parser/picasso-ball.js" defer onload="initContextMenu();"></script>
+<script data-function src="./lib/core/selection-core.js" defer onload="initSelectionCore()"></script>
   <script data-function>
     window.addEventListener("error", function (err) { console.log(err); });
     window.addEventListener("message", function (err) { console.log(err); });
