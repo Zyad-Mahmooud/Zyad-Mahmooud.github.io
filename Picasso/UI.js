@@ -1240,6 +1240,7 @@ customElements.define("plugin-info",class PicassoPluginCard extends HTMLElement 
   <div class="whitespace">
     <nav style="display: flex;">
       <button class="close-items" onclick="toggleSandbox(this);">&times;</button>
+      <img class="process-icon" src="${this.querySelector(".plugin-icon img").src}">
       <p class="process-name">${this.querySelector(".app-name").innerText}: <span class="app-name-description">${this.querySelector(".app-description").innerText}</span></p>
     </nav>
   </div>
@@ -1515,17 +1516,25 @@ function toggleContext() {
   CCM.style.transform = "";
 }
 function toggleCodeEditor() {
-  var CE = document.getElementById("Code-Editor");
-  var win = CE.querySelector("#Code-Editor-frame").contentWindow;
-  var isHidden = getComputedStyle(CE).display == "none";
+  const CE = document.getElementById("Code-Editor");
+  const win = CE.querySelector("#Code-Editor-frame").contentWindow;
+  const isHidden = getComputedStyle(CE).display == "none";
   CE.style.transform = "";
   CE.style.display = isHidden ? "flex" : "none";
-  if(Entrypoint) {
-    Picasso.history.shouldRecord = false;
-    win.HTMLEditor.setValue(Entrypoint.exportHTML());
-    win.CSSEditor.setValue(Entrypoint.exportCSS());
-    Picasso.history.shouldRecord = true;
+  if (!isHidden || !Entrypoint) return;
+
+  const html = Entrypoint.exportHTML();
+  const css = Entrypoint.exportCSS();
+
+  win.isSyncing = true;
+  try {
+    win.HTMLEditor.setValue(html);
+    win.CSSEditor.setValue(css);
+  } finally {
+    win.isSyncing = false;
   }
+  win.HTMLEditor.refresh();
+  win.CSSEditor.refresh();
 }
 window.addEventListener("picasso:ready",()=>{
   renderDOMCard(document.querySelector("#Preview").contentDocument.documentElement,{
@@ -1580,4 +1589,14 @@ function updateRule(pseudo) {
   } else {
     Objects.targetElement.dispatchEvent(new Event("click"));
   }
+}
+function undo() {
+  if(Picasso.history.canUndo()) {
+     Picasso.history.undo();
+ }
+}
+function redo() {
+  if(Picasso.history.canRedo()) {
+     Picasso.history.redo();
+ }
 }

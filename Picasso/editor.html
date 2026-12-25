@@ -168,13 +168,19 @@
     appendToCSSEditor(css);
   });
   window.HTMLEditor.on("change",()=>{
-      if(window.frameElement) {
-        window.parent.Entrypoint.importHTML(window.HTMLEditor.getValue());
+    if (window.isSyncing) return;
+      if(window.frameElement && getComputedStyle(window.parent.document.querySelector("#Code-Editor")).display == "flex") {
+         window.parent.Entrypoint.importDocument(
+          window.HTMLEditor.getValue(),
+          window.CSSEditor.getValue());
       }
     });
   window.CSSEditor.on("change",()=>{
-      if(window.frameElement) {
-        window.parent.Entrypoint.importCSS(window.CSSEditor.getValue());
+    if (window.isSyncing) return;
+      if(window.frameElement && getComputedStyle(window.parent.document.querySelector("#Code-Editor")).display == "flex") {
+         window.parent.Entrypoint.importDocument(
+          window.HTMLEditor.getValue(),
+          window.CSSEditor.getValue());
       }
     });
     }

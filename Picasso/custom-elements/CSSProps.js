@@ -35,7 +35,7 @@ var CSSProps = {
     	type: "range",
     	title: "maximum height"
     },
-    flexShrinking: {
+    flexShrink: {
     	group: "Layout",
     	type: "range",
     	min: 0,

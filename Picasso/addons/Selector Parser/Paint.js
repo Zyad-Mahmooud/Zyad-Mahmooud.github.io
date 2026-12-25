@@ -1,5 +1,6 @@
 if(window.CSSStyleSheet && document.adoptedStyleSheets) {
   window.sheetX = new CSSStyleSheet();
+  window.sheetX.byPicasso = true;
   window.CSSInsertEngine = sheetX;
 } else if((!window.CSSStyleSheet) || (!document.adoptedStyleSheets)) {
   const style = document.createElement("style");

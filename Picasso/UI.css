@@ -753,7 +753,7 @@ button:hover, button:has(*:hover) * {
   place-self: center;
   transition: 800ms;
 }
-#plugin-player  .process-name {
+#plugin-player .process-name {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 1;
@@ -765,6 +765,13 @@ button:hover, button:has(*:hover) * {
   color: silver;
   transform: translateY(50%);
   pointer-events: none;
+}
+#plugin-player .process-icon {
+  aspect-ratio: 1/1;
+  height: 50%;
+  margin-right: 10px;
+  transform: translateY(50%);
+  object-fit: contain;
 }
 #plugin-player .app-name-description {
   color: rgb(77,77,77);

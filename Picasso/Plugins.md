@@ -73,33 +73,101 @@ Every plugin runs with a set of built-in interfaces that give it access to the c
 
 ## Data
 
-`Data` is a storage space for the plugin. It exposes the following methods.
+`Data` is your plugin’s private storage. Anything you save in it is still there the next time the plugin opens.
 
-| Method             | Returns             | Description                                                                                                                                                                                                  |
-| ------------------ | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `set(key, value)`  | -                   | Stores `value` under `key`. `value` can be any serializable type: strings, numbers, objects, arrays, etc. Interfaces such as `HTMLDivElement` are **not** supported, because they are references and not plain data structures. |
-| `get(key)`         | The stored value    | Returns the value stored under `key`.                                                                                                                                                                        |
-| `remove(key)`      | -                   | Removes `key` and its value.                                                                                                                                                                                 |
-| `has(key)`         | `boolean`           | Returns whether a key with the given name exists. Useful to check safely before reading or writing.                                                                                                          |
-| `key()`            | `Array`             | Returns an array of all existing keys.                                                                                                                                                                       |
-| `Data()`           | `Object`            | Returns the current state of the storage as a plain, interactive object (see below).                                                                                                                         |
+Think of it as a box with labels: you put a **value** in the box under a **key** (its label), and later you ask for it by the same key. Every plugin has its own box.
 
-### `Data()` object
+```js
+Data.set("name", "Ana");   // save
+Data.get("name");          // "Ana"
+```
 
-The returned object represents the current storage state:
+### Why not `localStorage`?
 
-| Key       | Example value     |
-| --------- | ----------------- |
-| `name`    | `"Ana"`           |
-| `api_key` | `"tuwb92772-8"`   |
+Each plugin is served from its own path, such as `/plg-17effg72de`. A different path is **not** a different origin, so the browser gives all plugins the same storage space. Two plugins using the same key would overwrite each other:
 
-It is **interactive**: you can use regular JavaScript expressions instead of the methods, and your changes are reflected on the plugin's actual state.
+```js
+// Plugin A
+localStorage.setItem("api_key", "xyz9282");
 
-| Goal           | Expression          |
-| -------------- | ------------------- |
-| Get the object | `const data = Data.Data();` |
-| Assign a key   | `data.age = 90;`    |
-| Remove a key   | `delete data.age;`  |
+// Plugin B replaces Plugin A’s value
+localStorage.setItem("api_key", "abcdef826828");
+```
+
+To prevent this, these are `undefined` inside a plugin:
+
+- `localStorage`
+- `sessionStorage`
+- `indexedDB`
+- `document.cookie`
+
+Use `Data` instead. Plugin A and Plugin B can both use `api_key`, and each one gets its own value.
+
+> Libraries that depend on the APIs above will not work without changes.
+
+### What can I store?
+
+| You can store | Example |
+| --- | --- |
+| Text | `"Ana"` |
+| Numbers | `25` |
+| Arrays | `["red", "blue"]` |
+| Objects | `{ theme: "dark", size: 14 }` |
+
+You **cannot** store references, such as HTML elements. Save the information you need from them instead:
+
+```js
+const element = env.targetElement;
+
+Data.set("element", element);             // ✗ a reference
+Data.set("elementHTML", element.outerHTML); // ✓ plain text
+```
+
+### Methods
+
+| Method | What it does |
+| --- | --- |
+| `Data.set(key, value)` | Saves a value. An existing key is replaced. |
+| `Data.get(key)` | Returns the saved value. |
+| `Data.has(key)` | Returns `true` if the key exists. |
+| `Data.remove(key)` | Deletes the key and its value. |
+| `Data.key()` | Returns an array of all keys. |
+| `Data.Data()` | Returns the whole storage as an object. |
+
+### Working with the storage as an object
+
+```js
+const data = Data.Data();
+
+data.age = 90;    // add or change a key
+delete data.age;  // remove a key
+```
+
+To change something **inside** a saved object or array, read it, change it, then save it again:
+
+```js
+const settings = Data.get("settings");
+settings.theme = "light";
+Data.set("settings", settings);
+```
+
+### Full example
+
+Count how many times the plugin has been opened:
+
+```js
+const count = Data.has("opens") ? Data.get("opens") : 0;
+
+Data.set("opens", count + 1);
+
+console.log(`Opened ${count + 1} times`);
+```
+
+### Good to know
+
+- `Data` is synchronous: no `await` and no callbacks.
+- It is backed by IndexedDB, which usually allows much more space than `localStorage`. The space is still limited by the browser.
+
 
 ---
 

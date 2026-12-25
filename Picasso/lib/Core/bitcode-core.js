@@ -1152,20 +1152,51 @@ window.CSSSelector = { parse, stringify };
     window.addEventListener("error", function (err) { console.log(err); });
     window.addEventListener("message", function (err) { console.log(err); });
   </script>`;
-  document.documentElement.replaceWith(page.documentElement.cloneNode(true));
-  window.parent.Picasso.history.push({
-  html: exportHTML(),
-  css: exportCSS(),
-  method: "unknown"
- });
+  var newDocument = page.documentElement.cloneNode(true);
+  Notification({
+    type: "DOM",
+    trigger: "swapDocument",
+    newDocument
+  });
+  document.documentElement.replaceWith(newDocument);
  initContextMenu();
+ return newDocument;
 }
 function importCSS(css) {
-  window.sheetX.replaceSync(css);
-  window.parent.Picasso.history.push({
-  html: exportHTML(),
-  css: exportCSS(),
-  method: "unknown"
- });
+  // stateful CSSOM
+  var newSheet = new CSSStyleSheet();
+  newSheet.byPicasso = true;
+  newSheet.replaceSync(css);
+  var newSet = document.adoptedStyleSheets.filter(sht => !sht.byPicasso);
+  try {
+  document.adoptedStyleSheets.push(newSheet);
+} catch (e) {
+  console.error("[/lib/bitcode-core.js]:1174 => importCSS faild to adopt sheet",e);
+}
+
+if (!document.adoptedStyleSheets.includes(newSheet)) {
+  document.adoptedStyleSheets = [...newSet, newSheet];
+}
+  window.sheetX = newSheet;
+  Notification({
+    type: "CSSOM",
+    trigger: "sheetSwap",
+    newSheet
+  });
  initContextMenu();
+ return newSheet;
+}
+function importDocument(html,css) {
+  var oldStyleSheet = window.sheetX;
+  var oldDocument = document.documentElement.cloneNode(true);
+  var _cssom = importCSS(css);
+  var _dom = importHTML(html);
+  Notification({
+    type: "Document",
+    trigger: "swap",
+    "Document": _dom,
+    "styleSheet": _cssom,
+    oldStyleSheet,
+    oldDocument
+  });
 }
