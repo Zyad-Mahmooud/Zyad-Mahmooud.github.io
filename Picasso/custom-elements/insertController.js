@@ -1,3 +1,4 @@
+var ControllersCount = 0;
 function insertController(obj) {
     let container = document.querySelector(`#${obj.section}`);
     if(!container) {
@@ -12,17 +13,17 @@ function insertController(obj) {
     
     var wrapper = w.attachShadow({mode: "open"});
     
-    let styling = document.createElement("link");
+    function LoadCSS(link) {
+      let styling = document.createElement("link");
     styling.rel = "stylesheet";
-    styling.href = "./custom-elements.css";
+    styling.href = link;
+    return styling;
+    }
     var styling2 = document.createElement("style");
     styling2.innerHTML = obj.css;
-    var styling3 = document.createElement("link");
-    styling3.rel = "stylesheet";
-    styling3.href = "./basic.css";
-    wrapper.appendChild(styling);
+    wrapper.appendChild(LoadCSS("./custom-elements.css"));
+    wrapper.appendChild(LoadCSS("./basic.css"));
     wrapper.appendChild(styling2);
-    wrapper.appendChild(styling3);
     wrapper.innerHTML += obj.html;
     container.appendChild(w);
   if(typeof obj.onLoad === "function") {
@@ -77,5 +78,6 @@ function insertController(obj) {
         characterData: true
     });
 }
+ControllersCount++;
 }
 window.parent.insertController = insertController;

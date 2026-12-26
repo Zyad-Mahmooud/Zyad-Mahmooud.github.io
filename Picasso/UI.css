@@ -772,6 +772,7 @@ button:hover, button:has(*:hover) * {
   margin-right: 10px;
   transform: translateY(50%);
   object-fit: contain;
+  pointer-events: none;
 }
 #plugin-player .app-name-description {
   color: rgb(77,77,77);

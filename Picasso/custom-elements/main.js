@@ -322,6 +322,7 @@ function useColor(el) {
 
   // حدّث الـ UI الأول
   window.actualPicker.style.backgroundColor = color;
+  window.actualPicker.setAttribute("data-value",color);
 
   // وبعدين بس نبه الأب إنه يطبق
   if (window.parent.Objects) {

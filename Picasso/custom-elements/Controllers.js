@@ -32,7 +32,7 @@ insertController({
 		});
 	},
 	onChange: function(container,trigger) {
-	 for (const input of [...container.querySelectorAll(`[prop]`)].filter(el => el instanceof HTMLAvancedRangeInput)) {
+	 for (const input of [...container.querySelectorAll(`[prop]`)].filter(el => el instanceof HTMLAdvancedRangeInput)) {
 	   if(input) {
 	     console.clear();
 	     console.log(input.getAttribute("value")+input.getAttribute("unit")+input.getAttribute("prop"),input.getAttribute("range-value"),input.getAttribute("trigger"));
@@ -80,7 +80,7 @@ insertController({
       final += `${p}(${v}) `;
     }
   });
-  if(CSS.supports("filter",final.trim()) && window.parent.Objects.targetRule) {
+  if(CSS.supports("filter",final.trim()) && window.parent.Objects) {
      window.parent.Objects.targetRule.backdropFilter = final.trim();
   }
 }
@@ -1721,6 +1721,391 @@ insertController({
    }
    f.click();
     };
+  }
+});
+
+insertController({
+  section: "effects",
+
+  html: `
+    <div class="shadowController">
+      <h3>box-shadow</h3>
+
+      <range-input unit="px" min="-100" max="100" value="0" title="offset-x" prop="offsetX"></range-input>
+      <range-input unit="px" min="-100" max="100" value="0" title="offset-y" prop="offsetY"></range-input>
+      <range-input unit="px" min="0" max="100" value="0" title="blur" prop="blur"></range-input>
+      <range-input unit="px" min="0" max="100" value="0" title="spread" prop="spread"></range-input>
+      
+      <div class="flex">
+      <div class="ColorSelector"></div>
+        <input type="checkbox" data-shadow-inset />
+        inset
+
+      <button class="resetShadow">&times;</button>
+      </div>
+    </div>
+  `,
+
+  css: `
+  .flex {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    justify-items: center;
+    align-content: center;
+    align-items: center;
+    color: #ffffff;
+    
+  }
+    .ColorSelector {
+      width: 35px;
+      height: 35px;
+      margin-left: 8px;
+      border-radius: 50px;
+      background: white;
+      display: flex;
+      place-self: center;
+      cursor: pointer;
+    }
+
+    .resetShadow {
+      background: linear-gradient(gold,orange,gold);
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      margin-top: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    h3 {
+    color: rgba(0,0,0,0);
+    background: linear-gradient(gold,orange,gold);
+    background-clip: text;
+  }
+  `,
+
+  onLoad(container) {
+    const reset = () => {
+      const rule = window.parent.Objects?.targetRule;
+      rule?.removeProperty("box-shadow");
+    };
+
+    const color = container.querySelector(".ColorSelector");
+
+    color.addEventListener("click", e => {
+      e.stopPropagation();
+
+      window.targetColorizer = color;
+
+      showColoring(e);
+    });
+
+    container.querySelector(".resetShadow")
+      .addEventListener("click", reset);
+  },
+
+  onChange(container, trigger) {
+    const values = {
+      offsetX: "0px",
+      offsetY: "0px",
+      blur: "0px",
+      spread: "0px"
+    };
+
+    let color = getComputedStyle(
+      container.querySelector(".ColorSelector")
+    ).backgroundColor;
+
+    let inset = "";
+
+    for (const el of container.querySelectorAll("[data-value], [data-shadow-inset]")) {
+
+      if (el instanceof HTMLAdvancedRangeInput) {
+        const prop = el.getAttribute("prop");
+
+        if (prop && prop in values) {
+          values[prop] = el.value || "0px";
+        }
+      }
+
+      if (el.matches("[data-shadow-inset]")) {
+        inset = el.checked ? "inset" : "";
+      }
+    }
+
+    const shadow = [
+      values.offsetX,
+      values.offsetY,
+      values.blur,
+      values.spread,
+      color,
+      inset
+    ].filter(Boolean).join(" ");
+
+    if(window.parent.Objects && CSS.supports("box-shadow",shadow)) {
+      window.parent.Objects.targetRule.setProperty("box-shadow", shadow);
+    }
+  }
+});
+insertController({
+  section: "effects",
+
+  html: `
+    <div class="shadowController">
+      <h3>text-shadow</h3>
+
+      <range-input unit="px" min="-100" max="100" value="0" title="offset-x" prop="offsetX"></range-input>
+      <range-input unit="px" min="-100" max="100" value="0" title="offset-y" prop="offsetY"></range-input>
+      <range-input unit="px" min="0" max="100" value="0" title="blur" prop="blur"></range-input>
+      <range-input unit="px" min="0" max="100" value="0" title="spread" prop="spread"></range-input>
+      
+      <div class="flex">
+      <div class="ColorSelector"></div>
+
+      <button class="resetShadow">&times;</button>
+      </div>
+    </div>
+  `,
+
+  css: `
+  h3 {
+    color: rgba(0,0,0,0);
+    background: linear-gradient(gold,orange,gold);
+    background-clip: text;
+  }
+  .flex {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    justify-items: center;
+    align-content: center;
+    align-items: center;
+    color: #ffffff;
+    
+  }
+    .ColorSelector {
+      width: 35px;
+      height: 35px;
+      margin-left: 8px;
+      border-radius: 50px;
+      background: white;
+      display: flex;
+      place-self: center;
+      cursor: pointer;
+    }
+
+    .resetShadow {
+      background: linear-gradient(gold,orange,gold);
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      margin-top: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  `,
+
+  onLoad(container) {
+    const reset = () => {
+      const rule = window.parent.Objects?.targetRule;
+      rule?.removeProperty("text-shadow");
+    };
+
+    const color = container.querySelector(".ColorSelector");
+
+    color.addEventListener("click", e => {
+      e.stopPropagation();
+
+      window.targetColorizer = color;
+
+      showColoring(e);
+    });
+
+    container.querySelector(".resetShadow")
+      .addEventListener("click", reset);
+  },
+
+  onChange(container, trigger) {
+    const values = {
+      offsetX: "0px",
+      offsetY: "0px",
+      blur: "0px",
+      spread: "0px"
+    };
+
+    let color = getComputedStyle(
+      container.querySelector(".ColorSelector")
+    ).backgroundColor;
+
+    let inset = "";
+
+    for (const el of container.querySelectorAll("[data-value], [data-shadow-inset]")) {
+
+      if (el instanceof HTMLAdvancedRangeInput) {
+        const prop = el.getAttribute("prop");
+
+        if (prop && prop in values) {
+          values[prop] = el.value || "0px";
+        }
+      }
+
+      if (el.matches("[data-shadow-inset]")) {
+        inset = el.checked ? "inset" : "";
+      }
+    }
+
+    const shadow = [
+      values.offsetX,
+      values.offsetY,
+      values.blur,
+      values.spread,
+      color
+    ].filter(Boolean).join(" ");
+
+ if(window.parent.Objects) {
+    if(CSS.supports("text-shadow",shadow)) {
+       window.parent.Objects.targetRule.setProperty("text-shadow", shadow);
+      }
+    }
+  }
+});
+insertController({
+  section: "effects",
+
+  html: `
+    <div class="shadowController">
+      <h3>drop-shadow</h3>
+
+      <range-input unit="px" min="-100" max="100" value="0" title="offset-x" prop="offsetX"></range-input>
+      <range-input unit="px" min="-100" max="100" value="0" title="offset-y" prop="offsetY"></range-input>
+      <range-input unit="px" min="0" max="100" value="0" title="blur" prop="blur"></range-input>
+
+      <div class="flex">
+        <div class="ColorSelector"></div>
+
+        <button class="resetShadow">&times;</button>
+      </div>
+    </div>
+  `,
+
+  css: `
+    h3 {
+      color: rgba(0,0,0,0);
+      background: linear-gradient(gold,orange,gold);
+      background-clip: text;
+    }
+
+    .flex {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      justify-items: center;
+      align-content: center;
+      align-items: center;
+      color: #ffffff;
+    }
+
+    .ColorSelector {
+      width: 35px;
+      height: 35px;
+      margin-left: 8px;
+      border-radius: 50px;
+      background: white;
+      display: flex;
+      place-self: center;
+      cursor: pointer;
+    }
+
+    .resetShadow {
+      background: linear-gradient(gold,orange,gold);
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      margin-top: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  `,
+
+  onLoad(container) {
+    const rule = window.parent.Objects?.targetRule;
+
+    const reset = () => {
+      if (!rule) return;
+
+      const filters = rule.filter.match(/[a-zA-Z-]+\([^)]*\)/g) || [];
+
+      const updated = filters.filter(value =>
+        !value.trim().startsWith("drop-shadow(")
+      );
+
+      if (updated.length) {
+        rule.setProperty("filter", updated.join(" "));
+      } else {
+        rule.removeProperty("filter");
+      }
+    };
+
+    const color = container.querySelector(".ColorSelector");
+
+    color.addEventListener("click", e => {
+      e.stopPropagation();
+
+      window.targetColorizer = color;
+
+      showColoring(e);
+    });
+
+    container.querySelector(".resetShadow")
+      .addEventListener("click", reset);
+  },
+
+  onChange(container, trigger) {
+    const rule = window.parent.Objects?.targetRule;
+    if (!rule) return;
+
+    const values = {
+      offsetX: "0px",
+      offsetY: "0px",
+      blur: "0px"
+    };
+
+    const color = getComputedStyle(
+      container.querySelector(".ColorSelector")
+    ).backgroundColor;
+
+    for (const el of container.querySelectorAll("[data-value]")) {
+      if (el instanceof HTMLAdvancedRangeInput) {
+        const prop = el.getAttribute("prop");
+
+        if (prop && prop in values) {
+          values[prop] = el.value || "0px";
+        }
+      }
+    }
+
+    const shadow = `drop-shadow(${values.offsetX} ${values.offsetY} ${values.blur} ${color})`;
+
+    const filters = rule.filter.match(/[a-zA-Z-]+\([^)]*\)/g) || [];
+
+    const index = filters.findIndex(value =>
+      value.trim().startsWith("drop-shadow(")
+    );
+
+    if (index !== -1) {
+      filters[index] = shadow;
+    } else {
+      filters.push(shadow);
+    }
+
+    const result = filters.join(" ");
+
+    if (CSS.supports("filter", result)) {
+      rule.setProperty("filter", result);
+    }
   }
 });
 }

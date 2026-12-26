@@ -1223,8 +1223,10 @@ var CSSProps = {
     }
 
 };
-const len = Object.keys(CSSProps).filter(prop => !String(prop).includes('_')).length;
-console.log(`There's around ${len} Property, that's ${((len/Object.keys(document.createElement("style").style).length)*100).toFixed(0)}% of the entire CSSOM properties 🤯`);
+window.addEventListener("load",()=>{
+  const len = Object.keys(CSSProps).filter(prop => !String(prop).includes('_')).length;
+console.log(`There's around ${len} Property & ${ControllersCount} custom Controllers that's more than ${((len/Object.keys(document.createElement("style").style).length)*100).toFixed(0)}% of the entire CSSOM properties 🤯`);
+});
 
 /*
   __color: {
